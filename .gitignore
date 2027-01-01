@@ -1,0 +1,7 @@
+legacy-local/
+school-updated/
+node_modules/
+dist/
+.vite/
+.vercel/
+*.local
