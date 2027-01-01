@@ -7,7 +7,7 @@ import { validateApplication } from '../lib/validateApplication';
 
 const emptyForm = { studentName: '', gender: '', city: '', campus: '', grade: '', parentName: '', parentPhone: '', parentEmail: '' };
 
-export default function ApplicationForm({ onSubmit }) {
+export default function ApplicationForm() {
   const [values, setValues] = useState(emptyForm);
   const [errors, setErrors] = useState({});
   const [attempted, setAttempted] = useState(false);
@@ -25,7 +25,17 @@ export default function ApplicationForm({ onSubmit }) {
     setErrors(validationErrors);
     setAttempted(true);
     if (Object.keys(validationErrors).length) return;
-    onSubmit({ ...values, studentName: values.studentName.trim(), parentName: values.parentName.trim(), parentEmail: values.parentEmail.trim() });
+    const form = document.createElement('form');
+    form.method = 'POST';
+    form.action = 'https://formsubmit.co/maidakosser01@gmail.com';
+    const details = { ...values, studentName: values.studentName.trim(), parentName: values.parentName.trim(), parentEmail: values.parentEmail.trim(), _subject: 'New school admission enquiry', _template: 'table' };
+    Object.entries(details).forEach(([name, value]) => {
+      const input = document.createElement('input');
+      input.type = 'hidden'; input.name = name; input.value = value;
+      form.appendChild(input);
+    });
+    document.body.appendChild(form);
+    form.submit();
   }
 
   function fieldError(name) { return { isInvalid: Boolean(errors[name]), errorMessage: errors[name] }; }
