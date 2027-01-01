@@ -31,11 +31,7 @@ export const subjects = [
 
 // Sample details for the website design; replace with verified school information.
 export const contacts = [
-  { title: 'Email', icon: '✉', value: 'info@school.example' },
-  { title: 'Phone', icon: '☎', value: 'Contact number to be confirmed' },
-  { title: 'Address', icon: '⌖', value: 'Model Town, Lahore, Punjab, Pakistan (sample location)' },
+  { title: 'Email', icon: 'mail', value: 'gsg@gmail.com', href: 'mailto:gsg@gmail.com' },
+  { title: 'Phone', icon: 'phone', value: '0317 8347808', href: 'tel:+923178347808' },
+  { title: 'Address', icon: 'pin', value: 'Model Town, Lahore, Punjab, Pakistan' },
 ];
-
-
-
-

@@ -487,3 +487,101 @@ section { scroll-margin-top: 100px; }
 .school-select-trigger { min-height: 48px; border-radius: 8px !important; }
 .school-select-popover { background: #fffaf7 !important; border: 1px solid #ead8ce; box-shadow: 0 12px 30px rgba(69, 20, 8, .14); }
 .school-select-value { color: var(--school-maroon) !important; }
+
+/* Contact and navigation refinements */
+.school-navbar.scrolled { background: rgba(110, 33, 23, .94) !important; }
+.school-navbar.scrolled .brand, .school-navbar.scrolled .nav-link, .school-navbar.scrolled .menu-toggle { color: white !important; }
+.school-navbar.scrolled .nav-link:hover, .school-navbar.scrolled .nav-link.active { background: #ffffff20 !important; }
+.school-navbar.menu-open.scrolled { background: rgba(255,252,249,.97) !important; }
+.school-navbar.menu-open.scrolled .brand, .school-navbar.menu-open.scrolled .menu-toggle { color: var(--school-maroon) !important; }
+.dropdown-chevron { font-size: 1.1rem; transition: transform .2s; }
+.nav-dropdown[open] .dropdown-chevron { transform: rotate(180deg); }
+.contact-cards { gap: 12px; }
+.contact-card { background: transparent !important; border: 1px solid #e8d8ce; box-shadow: none !important; }
+.contact-card-body { min-height: 118px; align-items: flex-start; text-align: left; padding: 20px !important; }
+.contact-icon { display: inline-grid; place-items: center; width: 36px; height: 36px; background: #f4e8e1; border-radius: 10px; }
+.contact-card-body h3 { font-size: .86rem; text-transform: uppercase; letter-spacing: .06em; }
+.contact-card-body p, .contact-card-body a { font-size: .95rem; }
+.footer-contact { display: flex; gap: 9px; align-items: flex-start; }
+.footer-contact svg { flex: 0 0 16px; width: 16px; height: 16px; margin-top: 4px; }
+.about-image, .life-image { transition: transform .6s ease; }
+.about-image:hover, .life-image:hover { transform: translateY(-6px); }
+@media (max-width: 700px) { .contact-card-body { min-height: 0; } }
+
+.footer-social { display:flex; gap:10px; margin-top:18px; }
+.footer-social a { display:grid; place-items:center; width:38px; height:38px; border:1px solid #ffffff66; border-radius:50%; transition:transform .2s, background .2s; }
+.footer-social a:hover { transform:translateY(-3px); background:#ffffff22; }
+
+/* Contact details and activity interactions */
+.contact-card-body { flex-direction: row !important; justify-content: flex-start; align-items: flex-start; gap: 14px; }
+.contact-icon { flex: 0 0 40px; width: 40px; height: 40px; }
+.contact-copy { min-width: 0; display: grid; gap: 5px; }
+.activity-list li { border-bottom: 1px solid #e6d7cc; padding: 14px 12px; margin: 0 -12px; border-radius: 6px; transition: background .25s ease, transform .25s ease; }
+.activity-list li:hover { background: #f8ece4; transform: translateX(5px); }
+.activity-card, .contact-card, .news-card, .subject-card { transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
+.contact-card:hover, .subject-card:hover { transform: translateY(-4px); border-color: #cba394; box-shadow: 0 12px 30px #32150e16 !important; }
+@media (prefers-reduced-motion: reduce) { .activity-list li, .activity-card, .contact-card, .subject-card { transition: none; } .activity-list li:hover, .contact-card:hover, .subject-card:hover { transform: none; } }
+
+/* Small welcome indicator and a single typewriter moment in the hero. */
+.page-loader { position: fixed; z-index: 100; bottom: 24px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; padding: 9px 16px; border: 1px solid #ead7cb; border-radius: 999px; background: #fffaf6; color: #631906; box-shadow: 0 8px 26px #38170822; font-size: .8rem; font-weight: 600; pointer-events: none; }
+.hero-typewriter { display: inline-block; animation: hero-writing 1.6s steps(36, end) both; }
+@keyframes hero-writing { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@media (prefers-reduced-motion: reduce) { .hero-typewriter { animation: none; } }
+
+/* Equal activity cards with tap-friendly details on the reverse. */
+.activity-grid, .activities-detailed { align-items: stretch; }
+.activity-flip-card { height: 530px; background: transparent; box-shadow: none; overflow: visible; perspective: 1400px; }
+.activity-flip-card:hover { transform: none; box-shadow: none; }
+.activity-flip-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .65s cubic-bezier(.2,.7,.2,1); }
+.activity-flip-card.is-flipped .activity-flip-inner { transform: rotateY(180deg); }
+.activity-face { position: absolute; inset: 0; display: flex; flex-direction: column; border-radius: 14px; overflow: hidden; background: white; box-shadow: 0 10px 35px rgba(72,36,24,.08); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.activity-front .activity-image { flex: 0 0 190px; }
+.activity-front .activity-copy { display: flex; flex-direction: column; flex: 1; align-items: flex-start; }
+.activity-flip-button { margin-top: auto; padding: 10px 0; color: var(--school-maroon); font-weight: 700; font-size: .9rem; cursor: pointer; }
+.activity-flip-button:hover { color: #a44b2d; }
+.activity-back { transform: rotateY(180deg); padding: 22px 24px; background: #fffaf6; overflow-y: auto; }
+.activity-back h3 { color: var(--school-maroon); font: 600 1.25rem/1.2 Georgia, serif; margin: 10px 0 0; }
+.activity-back .activity-list { margin: 12px 0; }
+.activity-back .activity-list li { padding-top: 9px; padding-bottom: 9px; }
+.activity-back-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; }
+.activity-back-actions .activity-link { margin: 0; }
+@media (max-width: 700px) { .activity-flip-card { height: 510px; } }
+@media (prefers-reduced-motion: reduce) { .activity-flip-inner { transition: none; } }
+
+/* Consistent maroon header, full-tile links and concise home sections. */
+.school-navbar.menu-open, .school-navbar.menu-open.scrolled, .school-navbar.scrolled { background: rgba(99,25,6,.94) !important; }
+.school-navbar.menu-open .brand, .school-navbar.menu-open .menu-toggle, .school-navbar.menu-open.scrolled .brand, .school-navbar.menu-open.scrolled .menu-toggle { color: white !important; }
+.school-menu { background: rgba(99,25,6,.98) !important; }
+.school-menu .nav-link { color: white !important; }
+.school-menu .nav-link:hover, .school-menu .nav-link.active { background: #ffffff24 !important; color: white !important; }
+.quick-links-grid > div { transition: background .25s ease; }
+.quick-links-grid > div:hover, .quick-links-grid > div:focus-within { background: #d8bba9; }
+.quick-link { min-height: 112px; }
+.home-section-action { display: flex; justify-content: center; margin-top: 28px; }
+.activity-highlights { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
+.activity-highlights span { background: #f6eae3; color: #793820; border-radius: 999px; padding: 5px 9px; font-size: .72rem; font-weight: 600; }
+.activity-flip-card { height: 480px; }
+@media (max-width: 700px) { .activity-flip-card { height: 470px; } .quick-link { min-height: 76px; } }
+
+/* Translucent mobile menu and admission feedback */
+@media (max-width: 1023px) { .school-menu { background: rgba(99,25,6,.75) !important; backdrop-filter: blur(6px); } }
+.application-notice { padding: 12px 16px; border-radius: 10px; font-size: .92rem; line-height: 1.5; }
+.application-notice.success { background: #edf8ef; color: #175c32; }
+.application-notice.error { background: #fff0ed; color: #8a2615; }
+
+/* Keep labels and entered text neutral; show errors at the field edge and below. */
+:is(.application-form, .contact-query-form) [data-slot="label"] { color: #28211e !important; }
+:is(.application-form, .contact-query-form) [data-slot="input"], :is(.application-form, .contact-query-form) [data-slot="value"] { color: #28211e !important; }
+:is(.application-form, .contact-query-form) [data-invalid="true"] .school-field-wrapper, :is(.application-form, .contact-query-form) .school-field-wrapper[data-invalid="true"] { border-color: #bd2525 !important; }
+:is(.application-form, .contact-query-form) [data-slot="error-message"] { color: #bd2525 !important; font-size: .76rem !important; line-height: 1.4; margin-top: 4px; }
+
+.contact-query-form [data-slot="base"]:has([data-slot="trigger"]) { margin-top: 0 !important; }
+.contact-query-form [data-slot="base"]:has([data-slot="trigger"]) > [data-slot="label"] { position: static !important; inset: auto !important; transform: none !important; padding: 0 0 7px !important; }
+:is(.application-form, .contact-query-form) .school-field-wrapper[data-focus="true"], :is(.application-form, .contact-query-form) .school-field-wrapper[data-focus-within="true"] { background: #fff !important; }
+
+:is(.application-form, .contact-query-form) [data-slot="input-wrapper"].school-field-wrapper { background: #f7f5f3 !important; }
+:is(.application-form, .contact-query-form) [data-slot="input-wrapper"].school-field-wrapper:focus-within { background: #fff !important; }
+
+/* Keep hints subtle while entered values stay clear and readable. */
+:is(.application-form, .contact-query-form) [data-slot="input"]::placeholder { color: #8c8580 !important; opacity: 1; }
+:is(.application-form, .contact-query-form) [data-slot="trigger"][data-placeholder="true"] [data-slot="value"] { color: #8c8580 !important; }

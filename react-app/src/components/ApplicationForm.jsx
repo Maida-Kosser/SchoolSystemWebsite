@@ -4,6 +4,7 @@ import { FormInput, FormSelect } from './FormFields';
 import SchoolButton from './SchoolButton';
 import { campusOptions, cityOptions, classOptions } from '../data/admissions';
 import { validateApplication } from '../lib/validateApplication';
+import { sendSchoolEnquiry } from '../lib/sendSchoolEnquiry';
 
 const emptyForm = { studentName: '', gender: '', city: '', campus: '', grade: '', parentName: '', parentPhone: '', parentEmail: '' };
 
@@ -11,6 +12,8 @@ export default function ApplicationForm() {
   const [values, setValues] = useState(emptyForm);
   const [errors, setErrors] = useState({});
   const [attempted, setAttempted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [notice, setNotice] = useState(null);
 
   function update(field, value) {
     const next = { ...values, [field]: value };
@@ -19,23 +22,33 @@ export default function ApplicationForm() {
     if (attempted) setErrors(validateApplication(next));
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
     const validationErrors = validateApplication(values);
     setErrors(validationErrors);
     setAttempted(true);
-    if (Object.keys(validationErrors).length) return;
-    const form = document.createElement('form');
-    form.method = 'POST';
-    form.action = 'https://formsubmit.co/maidakosser01@gmail.com';
-    const details = { ...values, studentName: values.studentName.trim(), parentName: values.parentName.trim(), parentEmail: values.parentEmail.trim(), _subject: 'New school admission enquiry', _template: 'table' };
-    Object.entries(details).forEach(([name, value]) => {
-      const input = document.createElement('input');
-      input.type = 'hidden'; input.name = name; input.value = value;
-      form.appendChild(input);
-    });
-    document.body.appendChild(form);
-    form.submit();
+    setNotice(null);
+    if (Object.keys(validationErrors).length || sending) return;
+
+    setSending(true);
+    try {
+      await sendSchoolEnquiry({
+        subject: 'New school admission enquiry',
+        from_name: 'GSG Admissions',
+        ...values,
+        studentName: values.studentName.trim(),
+        parentName: values.parentName.trim(),
+        parentEmail: values.parentEmail.trim(),
+      });
+      setValues(emptyForm);
+      setErrors({});
+      setAttempted(false);
+      setNotice({ type: 'success', text: 'Your admission enquiry has been submitted successfully.' });
+    } catch {
+      setNotice({ type: 'error', text: 'Your enquiry could not be sent. Please check your connection and try again.' });
+    } finally {
+      setSending(false);
+    }
   }
 
   function fieldError(name) { return { isInvalid: Boolean(errors[name]), errorMessage: errors[name] }; }
@@ -49,6 +62,7 @@ export default function ApplicationForm() {
     <FormInput className="full-width" name="parentName" label="Parent Name" placeholder="Enter parent name" maxLength={100} value={values.parentName} onValueChange={(value) => update('parentName', value)} validationBehavior="aria" {...fieldError('parentName')} />
     <FormInput className="full-width" name="parentPhone" label="Parent Contact Number" placeholder="03031234567" type="tel" inputMode="numeric" maxLength={11} value={values.parentPhone} onValueChange={(value) => update('parentPhone', value.replace(/\D/g, ''))} validationBehavior="aria" {...fieldError('parentPhone')} />
     <FormInput className="full-width" name="parentEmail" label="Parent Email Address" placeholder="parent@example.com" type="email" maxLength={254} value={values.parentEmail} onValueChange={(value) => update('parentEmail', value)} validationBehavior="aria" {...fieldError('parentEmail')} />
-    <div className="full-width form-actions"><SchoolButton type="submit" size="lg">Apply</SchoolButton></div>
+    {notice && <p className={`full-width application-notice ${notice.type}`} role={notice.type === 'error' ? 'alert' : 'status'}>{notice.text}</p>}
+    <div className="full-width form-actions"><SchoolButton type="submit" size="lg" isLoading={sending} isDisabled={sending}>{sending ? 'Sending...' : 'Apply'}</SchoolButton></div>
   </form>;
 }
