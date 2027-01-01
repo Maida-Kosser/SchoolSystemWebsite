@@ -1,3 +1,4 @@
+import AdminPreview from './pages/AdminPreview';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import Section from './components/Section';
@@ -62,6 +63,7 @@ export default function App() {
   const params = new URLSearchParams(window.location.search);
   const isStudentDemo = params.get('view') === 'student-demo';
   const page = params.get('page');
+  if (params.get('view') === 'admin-preview') return <AdminPreview />;
   if (isStudentDemo) return <StudentDemo />;
   if (!page || page === 'home') return <PublicWebsite />;
   return <><Header activePage={page} /><main><SchoolPage page={page} /></main><Footer /></>;

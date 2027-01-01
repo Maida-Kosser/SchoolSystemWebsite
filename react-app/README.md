@@ -7,3 +7,5 @@ The public website does not require accounts. The admissions and contact forms s
 The `?view=student-demo` page is an unauthenticated, browser-only demonstration. It is not an admin portal and must not be used for real student data. A separate protected administration system, server and database are not yet implemented.
 
 The classroom illustration is AI-generated and is not a photograph of the school.
+
+The separate dashboard frontend can be previewed at `?view=admin-preview`. Its enquiries, counts and profiles are sample content. It is publicly accessible and has no authentication; do not use it for private data until a backend and secure access are implemented.
