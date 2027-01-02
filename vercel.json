@@ -1,6 +1,6 @@
 {
-  "framework": null,
-  "installCommand": "npm --prefix react-app ci",
-  "buildCommand": "npm --prefix react-app run build",
+  "framework": "vite",
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build",
   "outputDirectory": "dist"
 }
