@@ -82,7 +82,7 @@ export default function Footer() {
       </button>
       <a
         className="floating-whatsapp"
-        href="https://wa.me/923178347808?text=Assalamualaikum%2C%20I%20would%20like%20to%20ask%20about%20the%20school."
+        href="https://wa.me/923003030300?text=Assalamualaikum%2C%20I%20would%20like%20to%20ask%20about%20the%20school."
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with us on WhatsApp"

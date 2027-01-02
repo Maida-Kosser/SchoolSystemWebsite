@@ -13,6 +13,15 @@ import {
 import { image } from "../../data/school";
 import { pageLinks } from "../../data/navigation";
 
+const exploreIcons = {
+  about: "school",
+  faculty: "users",
+  classes: "graduation",
+  life: "community",
+  activities: "activities",
+  opportunities: "opportunity",
+};
+
 export default function Header({ activePage = "home" }) {
   const [isMenuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -107,7 +116,7 @@ export default function Header({ activePage = "home" }) {
             >
               <button
                 type="button"
-                className="nav-link explore-trigger"
+                className={`nav-link explore-trigger ${exploreIcons[activePage] ? "active" : ""}`}
                 aria-expanded={exploreOpen}
                 aria-controls="explore-menu"
                 onClick={() => setExploreOpen(!exploreOpen)}
@@ -142,7 +151,7 @@ export default function Header({ activePage = "home" }) {
                           }
                         >
                           <span className="explore-icon" aria-hidden="true">
-                            <Icon name="sparkle" />
+                            <Icon name={exploreIcons[item.id]} />
                           </span>
                           <span>
                             <b>{item.label}</b>

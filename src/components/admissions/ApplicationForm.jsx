@@ -9,6 +9,7 @@ import {
 } from "../../data/admissions";
 import { validateApplication } from "../../lib/validateApplication";
 import { sendSchoolEnquiry } from "../../lib/sendSchoolEnquiry";
+import { sendAdmissionConfirmation } from "../../lib/sendAdmissionConfirmation";
 
 const emptyForm = {
   studentName: "",
@@ -52,13 +53,35 @@ export default function ApplicationForm() {
         studentName: values.studentName.trim(),
         parentName: values.parentName.trim(),
         parentEmail: values.parentEmail.trim(),
+        email: values.parentEmail.trim(),
       });
+      let confirmationAccepted = false;
+      try {
+        const city = cityOptions.find((option) => option.key === values.city);
+        const campus = (campusOptions[values.city] || []).find(
+          (option) => option.key === values.campus,
+        );
+        confirmationAccepted = await sendAdmissionConfirmation({
+          to_email: values.parentEmail.trim(),
+          parent_name: values.parentName.trim(),
+          student_name: values.studentName.trim(),
+          gender: values.gender,
+          city: city?.label || values.city,
+          campus: campus?.label || values.campus,
+          grade: /^\d+$/.test(values.grade) ? `Class ${values.grade}` : values.grade,
+          parent_phone: values.parentPhone,
+        });
+      } catch {
+        // The school already received the enquiry; don't invite a duplicate submission.
+      }
       setValues(emptyForm);
       setErrors({});
       setAttempted(false);
       setNotice({
-        type: "success",
-        text: "Your admission enquiry has been submitted successfully.",
+        type: confirmationAccepted ? "success" : "warning",
+        text: confirmationAccepted
+          ? "Your admission enquiry was submitted. A confirmation email has been requested."
+          : "Your admission enquiry was submitted, but we could not send a confirmation email. Please contact the school if you need a copy.",
       });
     } catch {
       setNotice({

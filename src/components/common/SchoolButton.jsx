@@ -5,10 +5,13 @@ export default function SchoolButton({
   children,
   color = "primary",
   radius = "sm",
+  variant = "solid",
+  isIconOnly = false,
+  className = "",
   ...props
 }) {
   return (
-    <Button color={color} radius={radius} {...props}>
+    <Button color={color} radius={radius} variant={variant} isIconOnly={isIconOnly} className={`${!isIconOnly && color === "primary" ? `school-button school-button--${variant}` : ""} ${className}`} {...props}>
       {children}
     </Button>
   );

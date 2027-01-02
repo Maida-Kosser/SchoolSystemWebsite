@@ -136,8 +136,8 @@ export const contacts = [
   {
     title: "Phone",
     icon: "phone",
-    value: "0317 8347808",
-    href: "tel:+923178347808",
+    value: "0300 3030300",
+    href: "tel:+923003030300",
   },
   {
     title: "Address",

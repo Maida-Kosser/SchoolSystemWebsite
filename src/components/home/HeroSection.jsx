@@ -7,9 +7,9 @@ export default function Hero() {
   const {
     activeIndex,
     setActiveIndex,
-    isPaused,
-    setIsPaused,
-    setIsInteracting,
+    pauseForPointer,
+    resumeAfterPointer,
+    setKeyboardPaused,
     moveSlide,
     prefersReducedMotion,
   } = useCarousel(slides.length);
@@ -20,12 +20,15 @@ export default function Hero() {
       className="hero"
       aria-label="School highlights"
       aria-roledescription="carousel"
-      onMouseEnter={() => setIsInteracting(true)}
-      onMouseLeave={() => setIsInteracting(false)}
-      onFocusCapture={() => setIsInteracting(true)}
+      onMouseEnter={pauseForPointer}
+      onMouseMove={pauseForPointer}
+      onMouseLeave={resumeAfterPointer}
+      onFocusCapture={(event) => {
+        if (event.target.matches(":focus-visible")) setKeyboardPaused(true);
+      }}
       onBlurCapture={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget))
-          setIsInteracting(false);
+          setKeyboardPaused(false);
       }}
     >
       <AnimatePresence initial={false}>
@@ -120,16 +123,6 @@ export default function Hero() {
           </SchoolButton>
         ))}
       </div>
-      {!prefersReducedMotion && (
-        <SchoolButton
-          variant="light"
-          className="carousel-pause"
-          size="sm"
-          onPress={() => setIsPaused(!isPaused)}
-        >
-          {isPaused ? "Play slides" : "Pause slides"}
-        </SchoolButton>
-      )}
     </section>
   );
 }

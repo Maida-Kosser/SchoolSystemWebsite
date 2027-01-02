@@ -1,5 +1,10 @@
 // Simple, consistent outline icons inspired by Lucide's open icon style.
 const paths = {
+  school: <><path d="M3 10 12 5l9 5v10H3V10ZM8 20v-6h8v6M12 5V2M10 10h4" /></>,
+  graduation: <><path d="m2 9 10-5 10 5-10 5L2 9ZM6 11v5c3 3 9 3 12 0v-5M22 9v6" /></>,
+  community: <><circle cx="12" cy="8" r="3" /><path d="M5 20v-1a7 7 0 0 1 14 0v1M5 7a2 2 0 0 0-1 4M19 7a2 2 0 0 1 1 4" /></>,
+  activities: <><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.5 4 5.5 4 9s-1.5 6.5-4 9M12 3c-2.5 2.5-4 5.5-4 9s1.5 6.5 4 9" /></>,
+  opportunity: <><path d="M12 3a6 6 0 0 0-3 11.2V17h6v-2.8A6 6 0 0 0 12 3ZM9 20h6M10 17h4" /></>,
   math: <><path d="M4 7h6M7 4v6M14 6h6M4 17h6M14 15l6 4M20 15l-6 4" /></>,
   science: <><path d="M9 3h6M10 3v6l-5 8a3 3 0 0 0 2.5 4h9a3 3 0 0 0 2.5-4l-5-8V3M8 15h8" /></>,
   book: <><path d="M12 7c-2-2-5-2-9-1v12c4-1 7-1 9 1 2-2 5-2 9-1V6c-4-1-7-1-9 1ZM12 7v12" /></>,
