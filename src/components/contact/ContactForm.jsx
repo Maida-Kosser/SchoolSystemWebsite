@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { FormInput, FormSelect, FormTextarea } from "../common/FormFields";
 import SchoolButton from "../common/SchoolButton";
+import SubmissionModal from "../common/SubmissionModal";
 import { sendSchoolEnquiry } from "../../lib/sendSchoolEnquiry";
 
 const initial = {
@@ -157,7 +158,7 @@ export default function ContactForm() {
         onValueChange={(value) => update("message", value)}
         {...fieldError("message")}
       />
-      {notice && (
+      {notice?.type === "error" && (
         <p
           className={`full-width application-notice ${notice.type}`}
           role={notice.type === "error" ? "alert" : "status"}
@@ -165,6 +166,7 @@ export default function ContactForm() {
           {notice.text}
         </p>
       )}
+      <SubmissionModal notice={notice?.type !== "error" ? notice : null} onClose={() => setNotice(null)} title="Message sent" />
       <div className="full-width form-actions">
         <SchoolButton
           type="submit"
