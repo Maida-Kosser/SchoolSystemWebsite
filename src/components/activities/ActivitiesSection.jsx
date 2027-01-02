@@ -10,7 +10,7 @@ export default function Activities({ detailed = false }) {
       title={
         detailed ? "Explore our activities" : "Learning beyond the classroom"
       }
-      description="Activity ideas for this portfolio; please check with the school for its current programme and facilities."
+      description="Explore ideas for creativity, discovery and learning together. Please contact the school for its current activities."
       tone="cream"
     >
       <div className={`activity-grid ${detailed ? "activities-detailed" : ""}`}>

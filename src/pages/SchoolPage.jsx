@@ -1,7 +1,6 @@
 import LearningValues from "../components/common/LearningValues";
 import PageIntro from "../components/common/PageIntro";
 import Section from "../components/common/Section";
-import InfoCard from "../components/common/InfoCard";
 import SchoolCard from "../components/common/SchoolCard";
 import LearningLevels from "../components/classes/LearningLevels";
 import SubjectCard from "../components/classes/SubjectCard";
@@ -13,7 +12,7 @@ import Contact from "../components/contact/ContactSection";
 import AdmissionsPage from "./AdmissionsPage";
 import UpdatesPage from "./UpdatesPage";
 import PortalPage from "./PortalPage";
-import { faculty, subjects, image } from "../data/school";
+import { subjects, image } from "../data/school";
 
 const subjectIcons = {
   Mathematics: "math",
@@ -36,19 +35,9 @@ export default function SchoolPage({ page }) {
           <Section>
             <div className="policy-copy">
               <h2>Website privacy</h2>
-              <p>
-                This website is a portfolio demonstration. Admission and contact
-                enquiries are sent to the website owner through Web3Forms.
-                Web3Forms may store submitted information according to its
-                retention settings and privacy policy. The local demo stores
-                entered records in your browser. Please use fictional
-                information when testing it.
-              </p>
-              <p>
-                You can remove locally stored information through your browser
-                settings. Contact the school directly for its official privacy
-                policy.
-              </p>
+              <p>When you submit an admission or contact enquiry, the information you provide is sent to the website owner through Web3Forms so your enquiry can be reviewed. Admission enquiries may also be sent to EmailJS to request a confirmation email.</p>
+              <p>These providers process information under their own privacy policies and retention settings. Please avoid including sensitive information that is not needed for your enquiry.</p>
+              <p>Some local features store information in your browser. You can remove this information through your browser settings. For questions about an enquiry or the handling of your information, please contact the website owner.</p>
             </div>
           </Section>
         </>
@@ -127,13 +116,7 @@ export default function SchoolPage({ page }) {
             title="Our Faculty"
             description="The people behind every lesson."
           />
-          <Section description="Sample faculty profiles and qualifications shown for this portfolio project.">
-            <div className="card-grid">
-              {faculty.map((item) => (
-                <InfoCard key={item.title} {...item} />
-              ))}
-            </div>
-          </Section>
+          <Section><div className="policy-copy"><h2>Our educators</h2><p>Please contact us for current faculty information.</p></div></Section>
         </>
       );
     case "life":
@@ -160,6 +143,10 @@ export default function SchoolPage({ page }) {
               <p className="eyebrow">Every stage of learning</p>
               <h2>Classes for every step</h2>
               <p>From early discovery to the next stage of education.</p>
+            </div>
+            <div className="classroom-feature">
+              <div className="classroom-feature-image"><img src={image("classroom-learning.png")} alt="Illustration of students learning together at classroom benches" loading="lazy" /><span className="photo-caption">Illustrative image</span></div>
+              <div className="classroom-feature-copy"><p className="eyebrow">A place to grow</p><h2>Learning together, every day</h2><p>A welcoming classroom gives students space to ask questions, share ideas and build confidence together.</p></div>
             </div>
             <LearningLevels />
             <div className="subjects-heading">
