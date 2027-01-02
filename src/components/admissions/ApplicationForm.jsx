@@ -2,6 +2,7 @@ import { useState } from "react";
 import { RadioGroup, Radio } from "@heroui/react";
 import { FormInput, FormSelect } from "../common/FormFields";
 import SchoolButton from "../common/SchoolButton";
+import SubmissionModal from "../common/SubmissionModal";
 import {
   campusOptions,
   cityOptions,
@@ -196,7 +197,7 @@ export default function ApplicationForm() {
         validationBehavior="aria"
         {...fieldError("parentEmail")}
       />
-      {notice && (
+      {notice?.type === "error" && (
         <p
           className={`full-width application-notice ${notice.type}`}
           role={notice.type === "error" ? "alert" : "status"}
@@ -204,6 +205,7 @@ export default function ApplicationForm() {
           {notice.text}
         </p>
       )}
+      <SubmissionModal notice={notice?.type !== "error" ? notice : null} onClose={() => setNotice(null)} title="Application received" />
       <div className="full-width form-actions">
         <SchoolButton
           type="submit"
