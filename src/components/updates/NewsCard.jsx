@@ -10,7 +10,7 @@ export default function NewsCard({ item }) {
         <img src={image(item.image)} alt="" loading="lazy" />
       </div>
       <div className="news-body">
-        <p className="news-category">{item.category} · Sample story</p>
+        <p className="news-category">{item.category}</p>
         <h3>{item.title}</h3>
         <p>{item.summary}</p>
         {expanded && <p className="news-detail">{item.detail}</p>}

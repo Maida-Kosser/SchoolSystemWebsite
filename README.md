@@ -39,3 +39,9 @@ Email: {{to_email}}
 Copy `.env.example` to `.env.local` and enter the EmailJS service ID, template ID and public key. Add the same `VITE_EMAILJS_*` values to the Vercel project environment and redeploy. These are public client-side identifiers; never put a private key or password in a `VITE_` variable. Enable appropriate EmailJS spam protection and monitor the provider's usage limits.
 
 If EmailJS is not configured or rejects the confirmation, the admission form still sends the enquiry to the school and tells the applicant that the confirmation could not be sent. A provider accepting a request does not guarantee delivery to the inbox. Test both emails using an address you control after deployment.
+
+### Branded EmailJS template
+
+The email content is managed in the EmailJS dashboard, not in the React app. In the configured admission template, set **To Email** to `{{to_email}}` and **Subject** to `Your admission enquiry`. Paste `email-templates/admission-confirmation.html` into the Content editor's HTML source. In the template's Attachments tab, upload `public/images/light-logo.png` as a static attachment named exactly `light-logo.png`; the template refers to it using its CID. Save and send a test email. EmailJS may require a paid plan for embedded images.
+
+The “Email sent via EmailJS.com” footer is added by EmailJS; removing it is a plan feature, not a website setting. Check the current EmailJS pricing and account settings. Set the template's From Name and the connected email service's sender address to the school's authorized details.

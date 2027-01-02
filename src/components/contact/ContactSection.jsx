@@ -16,7 +16,7 @@ const questions = [
   ],
   [
     "Which classes are available?",
-    "This portfolio design shows early years and classes 1 to 10. Please confirm the current classes with the school.",
+    "Please contact the school to confirm available classes and current admission requirements.",
   ],
   [
     "How can I receive school updates?",

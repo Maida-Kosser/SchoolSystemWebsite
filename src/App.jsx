@@ -3,7 +3,6 @@ import PageLoader from "./components/common/PageLoader";
 import Header from "./components/common/Header";
 import Footer from "./components/common/Footer";
 import Section from "./components/common/Section";
-import InfoCard from "./components/common/InfoCard";
 import SchoolButton from "./components/common/SchoolButton";
 import QuickLinks from "./components/home/QuickLinks";
 import Hero from "./components/home/HeroSection";
@@ -18,7 +17,7 @@ import ManageUpdates from "./components/student-demo/ManageUpdatesSection";
 import TestApplications from "./components/student-demo/TestApplicationsSection";
 import NewsCard from "./components/updates/NewsCard";
 import { sampleNews } from "./data/news";
-import { faculty, image } from "./data/school";
+import { image } from "./data/school";
 import LearningValues from "./components/common/LearningValues";
 
 const AdminPreview = lazy(() => import("./pages/AdminPreview"));
@@ -99,26 +98,13 @@ function PublicWebsite() {
         <WordsOfEncouragement />
         <LearningValues />
         <PublicAdmission />
-        <Section
-          id="faculty"
-          title="The people behind every lesson"
-          description="Sample faculty profiles and qualifications shown for this portfolio project."
-        >
-          <div className="card-grid faculty-grid">
-            {faculty.slice(0, 3).map((item) => (
-              <InfoCard key={item.title} {...item} />
-            ))}
-          </div>
-          <div className="home-section-action">
-            <SchoolButton as="a" href="?page=faculty" variant="bordered">
-              Meet our faculty
-            </SchoolButton>
-          </div>
+        <Section id="faculty" title="The people behind every lesson" description="Dedicated educators help students learn, grow and find their confidence.">
+          <div className="home-section-action"><SchoolButton as="a" href="?page=faculty" variant="bordered">Meet our faculty</SchoolButton></div>
         </Section>
         <Section
           id="announcements"
-          title="News & announcements"
-          description="Sample stories created for this portfolio project."
+          title="Ideas & inspiration"
+          description="Explore ideas about learning and community."
           tone="notice-section"
         >
           <div className="news-grid">
