@@ -1,4 +1,4 @@
-import AdminPreview from "./pages/AdminPreview";
+import { lazy, Suspense } from "react";
 import PageLoader from "./components/common/PageLoader";
 import Header from "./components/common/Header";
 import Footer from "./components/common/Footer";
@@ -14,13 +14,15 @@ import WordsOfEncouragement from "./components/home/WordsOfEncouragementSection"
 import Admission from "./components/student-demo/AdmissionSection";
 import Contact from "./components/contact/ContactSection";
 import Students from "./pages/Students";
-import SchoolPage from "./pages/SchoolPage";
 import ManageUpdates from "./components/student-demo/ManageUpdatesSection";
 import TestApplications from "./components/student-demo/TestApplicationsSection";
 import NewsCard from "./components/updates/NewsCard";
 import { sampleNews } from "./data/news";
 import { faculty, image } from "./data/school";
 import LearningValues from "./components/common/LearningValues";
+
+const AdminPreview = lazy(() => import("./pages/AdminPreview"));
+const SchoolPage = lazy(() => import("./pages/SchoolPage"));
 
 function PublicWebsite() {
   return (
@@ -158,7 +160,7 @@ export default function App() {
   const params = new URLSearchParams(window.location.search);
   const isStudentDemo = params.get("view") === "student-demo";
   const page = params.get("page");
-  if (params.get("view") === "admin-preview") return <AdminPreview />;
+  if (params.get("view") === "admin-preview") return <Suspense fallback={<PageLoader />}><AdminPreview /></Suspense>;
   if (isStudentDemo) return <StudentDemo />;
   if (!page || page === "home") return <PublicWebsite />;
   return (
@@ -166,7 +168,7 @@ export default function App() {
       <PageLoader />
       <Header activePage={page} />
       <main>
-        <SchoolPage page={page} />
+        <Suspense fallback={<PageLoader />}><SchoolPage page={page} /></Suspense>
       </main>
       <Footer />
     </>
