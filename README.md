@@ -1,16 +1,15 @@
 # Government School for Girls
 
-The React website is in `react-app`.
+The React website lives in the repository root.
 
 ## Run locally
 
 ```bash
-cd react-app
 npm install
 npm run dev
 ```
 
-The root `vercel.json` installs and builds the React app and serves `dist`. When importing the repository in Vercel, keep the root directory at the repository root.
+The root `vercel.json` installs and builds the app from the repository root and serves `dist`. When importing the repository in Vercel, keep the root directory at the repository root.
 
 The current website uses React. Earlier tracked versions remain in Git history.
 
